@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LittleMore: Money Manager</title>
+<meta name="claude:search" content="Home page for LittleMore, a money manager and expense tracker app for iPhone. Visitors see app screens for spending, budgets, goals, trips, accounts and investments, and drag a slider that adds up spending a little less each day over a year while a seedling grows into a tree. Warm cream and leaf green with Pip the seed. Also: landing page, product website.">
+<meta name="description" content="Track your spending, plan your budget and follow your goals, all in one app. LittleMore keeps records only. It isn't a bank and never holds your money.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="pip.svg">
+<link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F8F6F1,#151515);--field:light-dark(#F4E3B4,#2B261A);--ink:light-dark(#151515,#E9E5DB);--sub:light-dark(#565242,#B9B4A4);--line:light-dark(#DCD6C8,#34322D);--link:light-dark(#186A40,#6CCB92);--leaf:light-dark(#CFE3B8,#1E2C1C);--soil:light-dark(#DDBE74,#3D3421)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px);font-weight:900}h2{font-size:clamp(31px,5vw,46px);font-weight:900}h3{font-size:21px;font-weight:800}
+p{max-width:58ch}img,svg{display:block;max-width:100%}
+a{color:var(--link);font-weight:700}
+a:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:6px}
+.phone{width:100%;height:auto;border:9px solid #151515;border-radius:46px;background:#151515;box-shadow:0 22px 44px #3B2A2233}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pip" viewBox="0 0 100 100"><g stroke-linecap="round" stroke-linejoin="round"><path d="M50 30 V18" fill="none" stroke="#3B2A22" stroke-width="5.4"/><path d="M50 21 Q36 23 26 12 Q26 5 34 4 Q48 5 51 19Z" fill="#7DBB62" stroke="#3B2A22" stroke-width="2.6"/><path d="M50 21 Q64 23 74 12 Q74 5 66 4 Q52 5 49 19Z" fill="#6FAE5B" stroke="#3B2A22" stroke-width="2.6"/><path d="M50 25 Q83 39 84 66 Q83 95 50 95 Q17 95 16 66 Q17 39 50 25Z" fill="#F6C64F" stroke="#3B2A22" stroke-width="2.6"/><path d="M63 34 Q81 46 82 66 Q80 91 57 93 Q82 70 63 34Z" fill="#D9A02E" opacity=".55"/><path d="M24 57 Q26 47 34 41" fill="none" stroke="#FFF3C4" stroke-width="3.6"/><circle cx="38.5" cy="49" r="4" fill="#3B2A22"/><circle cx="61.5" cy="49" r="4" fill="#3B2A22"/><circle cx="37.3" cy="47.6" r="1.3" fill="#fff"/><circle cx="60.3" cy="47.6" r="1.3" fill="#fff"/><path d="M44 55.5 Q50 60.9 56 55.5" fill="none" stroke="#3B2A22" stroke-width="2"/><circle cx="30.5" cy="56" r="3.9" fill="#E5604F" opacity=".5"/><circle cx="69.5" cy="56" r="3.9" fill="#E5604F" opacity=".5"/><rect x="26" y="62" width="48" height="33" rx="5" fill="#FFF1DC" stroke="#3B2A22" stroke-width="3"/><path d="M67 63.5 H70 Q72.5 63.5 72.5 67 V90 Q72.5 93.5 69 93.5 H62Z" fill="#DCC9A8" opacity=".55"/><path d="M26 67 Q26 62 31 62 H34 V95 H31 Q26 95 26 90Z" fill="#E5795F" stroke="#3B2A22" stroke-width="2.6"/><circle cx="54" cy="78.5" r="10.8" fill="#F6C64F" stroke="#3B2A22" stroke-width="2.8"/><circle cx="54" cy="78.5" r="6.7" fill="#FFDF8C" stroke="#C98A1E" stroke-width="1.8"/><path transform="translate(25 78)" d="M-5 -5 Q3 -8 6 -1 Q6 6 -1 6 Q-6 5 -5 -5Z" fill="#F6C64F" stroke="#3B2A22" stroke-width="2.8"/><path transform="translate(75 78) scale(-1 1)" d="M-5 -5 Q3 -8 6 -1 Q6 6 -1 6 Q-6 5 -5 -5Z" fill="#F6C64F" stroke="#3B2A22" stroke-width="2.8"/></g></symbol></defs></svg>
+
+<style>
+header{background:var(--field);overflow:clip}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:12px}
+nav b{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900;margin-right:auto}nav svg{width:38px;height:38px}
+nav a{color:var(--ink);text-decoration:none;padding:11px 0}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+.hero p{font-size:20px;margin-top:18px;max-width:34ch}
+.soon{display:inline-block;margin-top:26px;background:var(--ink);color:var(--bg);font-weight:800;padding:14px 24px;border-radius:99px}
+.hero .note{font-size:16px;margin-top:16px;max-width:38ch}
+.stage{position:relative;height:clamp(430px,56vw,600px);margin-top:18px}
+.stage .phone{position:absolute;right:4%;top:0;width:min(300px,68%)}
+.stage .hi{position:absolute;left:0;bottom:-1%;width:min(290px,60%);height:auto;z-index:1}
+@media(max-width:480px){nav{column-gap:16px!important}nav b{font-size:19px!important}nav svg{width:32px!important}nav a{font-size:16px}}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:8px}.say{padding-top:22px}.stage{height:440px}.stage .phone{right:6%;width:250px}.stage .hi{left:-2%;width:205px}}
+</style>
+<header>
+<nav class="in" aria-label="Main"><b><svg aria-hidden="true"><use href="#pip"/></svg>LittleMore</b><a href="#features">Features</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a></nav>
+<div class="in hero">
+<div class="say"><h1>A little today, more tomorrow</h1>
+<p>Track your spending, plan your budget and follow your goals, all in one app.</p>
+<span class="soon">Coming soon to iPhone</span>
+<p class="note">LittleMore keeps records only. It isn't a bank and never holds your money.</p></div>
+<div class="stage"><img class="phone" src="screen-home.webp" width="640" height="1391" alt="LittleMore's Home screen with total balance, budget used, a savings goal and cash flow">
+<img class="hi" src="pip-wave.svg" width="116" height="97" alt="Pip, a smiling seed, waves hello"></div>
+</div></header>
+
+<style>
+.grow{background:var(--leaf)}
+.grow .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px;align-items:end}
+.ctl{padding-block:clamp(44px,7vw,88px)}
+.ctl label{display:block;margin-top:26px;font-weight:700}
+.ctl output{display:block;font-size:clamp(42px,7vw,62px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:6px 0 10px;accent-color:var(--link)}
+.small{font-size:15px;color:var(--sub);margin-top:12px}
+.plot{position:relative;align-self:end}.plot img{position:absolute;left:1%;bottom:6%;width:46%;height:auto}
+#tree{width:100%;height:auto}
+@media(max-width:680px){.grow .in{grid-template-columns:minmax(0,1fr)}.ctl{padding-bottom:0}#tree{max-height:none;margin-top:-6px}}
+</style>
+<section class="grow"><div class="in">
+<div class="ctl"><h2>Small now, tree later</h2>
+<label for="day">Spend <span id="amt">RM 5</span> less a day</label>
+<input id="day" type="range" min="1" max="50" value="5">
+<p>In one year, you'd keep</p><output id="sum" for="day">RM 1,825</output>
+<p class="small">A simple sum over 365 days. LittleMore doesn't hold your money or pay interest.</p></div>
+<div class="plot"><svg id="tree" viewBox="0 0 400 340" role="img" aria-label="A seedling that grows into a tree as you spend less a day"></svg><img src="pip-water.svg" width="146" height="97" alt="Pip waters the plant"></div>
+</div></section>
+
+<style>
+#features{padding-block:clamp(48px,8vw,100px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,7vw,90px);align-items:center;margin-top:clamp(44px,7vw,84px)}
+.row:nth-of-type(even) .pic{order:-1}
+.row p{margin-top:14px;font-size:18px}.row h3{font-size:clamp(26px,4vw,36px);font-weight:900}
+.pic{border-radius:36px;padding:38px 20px 0;height:clamp(400px,48vw,520px);overflow:hidden;display:flex;justify-content:center;gap:18px}
+.pic .phone{width:min(270px,84%);height:max-content;flex:none}
+.y{background:#F6C64F}.g{background:#8CBF72}.c{background:#E98F78}.b{background:#8FB9CF}
+@media(max-width:680px){.row{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even) .pic{order:0}.pic{height:420px}}
+</style>
+<section id="features"><div class="in">
+<h2>Your money, easier to follow</h2>
+<div class="row"><div><h3>Add it in a moment</h3><p>Type the amount, pick a category and save. Or scan the receipt, check what LittleMore read, and keep the photo with the record.</p></div><div class="pic y"><img class="phone" loading="lazy" src="screen-add.webp" width="640" height="1391" alt="Add transaction screen with an amount, category pictures and a number pad"></div></div>
+<div class="row"><div><h3>Know what's left this month</h3><p>Set limits for the things you spend on. You'll see what's left, how much that is per day, and which category went over.</p></div><div class="pic b"><img class="phone" loading="lazy" src="screen-budget.webp" width="640" height="1391" alt="Budgets screen showing 77 percent of the monthly budget used and what is left in each category"></div></div>
+<div class="row"><div><h3>Save toward something real</h3><p>A trip, a laptop, a house deposit. Give each goal its own icon and watch it fill up.</p></div><div class="pic g"><img class="phone" loading="lazy" src="screen-goals.webp" width="640" height="1391" alt="Goals screen with a Japan trip, a new laptop, a house deposit and an emergency fund"></div></div>
+<div class="row"><div><h3>See everything you have and owe</h3><p>Banks, cash, e-wallets, cards, loans and investments sit together, already added up. You enter the figures, so no bank login is needed.</p></div><div class="pic c"><img class="phone" loading="lazy" src="screen-wallet.webp" width="640" height="1391" alt="Wallet screen with total balance, what you have, what you owe and a list of accounts"></div></div>
+<div class="row"><div><h3>Keep track of your investments</h3><p>Record the shares, funds and crypto you own elsewhere. LittleMore compares what you put in with what they're worth, using the prices you enter. It doesn't buy, sell or give advice.</p></div><div class="pic y"><img class="phone" loading="lazy" src="screen-invest.webp" width="640" height="1391" alt="Investments report with worth now, gain and a chart over one year"></div></div>
+<div class="row"><div><h3>Keep each trip together</h3><p>Give a trip its own budget and see the cost by day, category or person. Pay in another currency and LittleMore shows both amounts.</p></div><div class="pic b"><img class="phone" loading="lazy" src="screen-trip.webp" width="640" height="1391" alt="A Penang weekend trip with its spending, budget and days left"></div></div>
+<p class="small" style="margin-top:30px">All names and amounts in these screens are made up.</p>
+</div></section>
+
+<style>
+.priv{background:#1F4A33;color:#F8F6F1}
+.priv .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 64px;padding-block:clamp(48px,8vw,96px);align-items:center}
+.priv p{margin-top:16px;font-size:19px}.priv a{color:#F6C64F}
+.priv ul{list-style:none;padding:0}.priv li{padding:15px 0;border-top:1px solid #F8F6F140;font-size:19px;font-weight:700}
+@media(max-width:680px){.priv .in{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--field)}
+.end .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:24px}
+.end .t{padding-block:clamp(44px,7vw,84px)}.end p{margin-top:14px;font-size:19px}.end img{width:min(330px,100%);height:auto;margin-inline:auto}
+@media(max-width:680px){.end .in{grid-template-columns:minmax(0,1fr);gap:0}.end .t{padding-bottom:14px}.end img{width:250px}}
+footer{border-top:26px solid var(--soil);padding-block:26px}
+</style>
+<section class="priv"><div class="in">
+<div><img src="pip-guard.svg" width="80" height="97" alt="Pip hugs a padlock and winks" style="width:132px;height:auto;margin-bottom:22px"><h2>Your records stay with you</h2><p>We can't see what you earn, spend or owe. Backups go to your own iCloud Drive.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
+<ul><li>No account to create</li><li>No ads and no tracking</li><li>Encrypted records on your phone</li><li>Face ID or PIN lock</li><li>Export your records when you like</li></ul>
+</div></section>
+
+<section class="end"><div class="in"><div class="t"><h2>Pip is almost ready</h2><p>LittleMore is coming to the App Store. Questions before then? Write to <a href="mailto:littlemore.support@gmail.com">littlemore.support@gmail.com</a>.</p></div>
+<img src="pip-jump.svg" width="148" height="122" alt="Pip jumps for joy"></div></section>
+
+<footer><style>footer .in{display:flex;align-items:center;gap:8px 28px}footer .fb{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:900;font-size:19px;line-height:1.3}footer .fb img{width:44px;height:44px}footer .fb span{display:block;font-size:15px;font-weight:600}footer a{padding:10px 0}
+@media(max-width:760px){footer .in{display:grid;justify-items:start;gap:0}footer .fb{margin:0 0 10px}}</style><div class="in"><div class="fb"><img src="pip.svg" width="44" height="44" alt=""><div>LittleMore<span>A little today, more tomorrow</span></div></div><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use (iPhone)</a></div></footer>
+
+<script>
+{
+const small=matchMedia('(max-width:680px)'),$=i=>document.getElementById(i),day=$('day'),O='stroke="#3B2A22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const spots=[[0,-62,60],[-58,-24,48],[58,-24,48],[-30,-92,44],[34,-94,42],[0,-14,52]];
+const draw=()=>{
+  const n=+day.value,t=(n-1)/49,m=small.matches,h=m?44+46*t:46+100*t,top=300-h,w=6+(m?14:22)*t,k=m?.24+.4*t:.22+.83*t;
+  $('tree').setAttribute('viewBox',m?'0 128 400 212':'0 0 400 340');
+  $('amt').textContent='RM '+n;$('sum').textContent='RM '+(n*365).toLocaleString('en-US');
+  let s=`<ellipse cx="200" cy="336" rx="190" ry="40" fill="#C99E55"/><path d="M200 302V${top}" stroke="#3B2A22" stroke-width="${w+8}" stroke-linecap="round"/><path d="M200 302V${top}" stroke="#A8713F" stroke-width="${w}" stroke-linecap="round"/>`;
+  if(t<.16){const z=(m?1.35:1)+t*(m?2:4);s+=`<g transform="translate(200 ${top}) scale(${z})" ${O}><path d="M0 2Q-30 4-46-20Q-46-38-28-38Q-2-34 0 2Z" fill="#7DBB62"/><path d="M0 2Q30 4 46-20Q46-38 28-38Q2-34 0 2Z" fill="#6FAE5B"/></g>`}
+  else{const c=spots.map(([x,y,r])=>[200+x*k,top+20*t+y*k,r*k]);
+    s+=c.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+3}" fill="#3B2A22"/>`).join('')+c.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r-2}" fill="${i%2?'#6FAE5B':'#7DBB62'}"/>`).join('');
+    s+=[[-44,-30],[40,-50],[2,-96],[14,-14],[-24,-70],[66,-10]].slice(0,Math.round(t*6)).map(([x,y])=>`<circle cx="${200+x*k}" cy="${top+20*t+y*k}" r="${m?8:11}" fill="#F6C64F" stroke="#3B2A22" stroke-width="${m?3:4}"/>`).join('')}
+  $('tree').innerHTML=s.replace('/>','/><g transform="translate(78 0)">')+'</g>'};
+day.addEventListener('input',draw);small.addEventListener('change',draw);draw();
+}
+</script>
+</body>
+</html>
